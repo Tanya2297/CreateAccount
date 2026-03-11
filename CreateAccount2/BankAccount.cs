@@ -1,0 +1,82 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+internal class BankAccount
+{
+    //Закрытые поля класса 
+    private long accNo; //номер счета
+    private decimal accBalance;  //баланс счета
+    private AccountType accType; //тип счета
+    private static long nextAccNo = 123; // начальное значение для генерации номеров
+
+    //Конструктор по умолчанию
+    public BankAccount() { }
+
+    //Конструктор для создания счета с заданными балансом и типом (номер генерируется)
+    public BankAccount(decimal balance, AccountType type)
+    {
+        accNo = NextNumber();
+        accBalance = balance;
+        accType = type;
+    }
+
+    //Конструктор с тремя параметрами 
+    public BankAccount(long number, decimal balance, AccountType type)
+    {
+        accNo = number;
+        accBalance = balance;
+        accType = type;
+    }
+
+    //метод для заполнения счета данными 
+    public void Populate(decimal balance)
+    {
+        accNo = NextNumber(); //номер счета
+        accBalance = balance; //баланс
+        accType = AccountType.Checking; //по умолчанию текущий счет
+    }
+
+    //методы доступа к закрытым полям
+    public long Number() { return accNo; }  //возвращает номер счета
+    public decimal Balance() { return accBalance; }  //возвращает баланс счета
+    public AccountType Type() { return accType; } //возвращает тип счета
+
+    //статический закрытый метод для генерации уникального номера счета 
+    private static long NextNumber()
+    {
+        return nextAccNo++;
+    }
+
+    //Выводит информацию о счете на экран, используя методы доступа (нестатический метод)
+    public void DisplayAccountInfo()
+    {
+        Console.WriteLine("Информация о счете (нестатический метод):");
+        Console.WriteLine($"Номер счета: {Number()}");
+        Console.WriteLine($"Баланс: {Balance()}");
+        Console.WriteLine($"Тип счета: {Type()}");
+        Console.WriteLine("--------------------------------------------------");
+    }
+
+    //статический метод для вывода информации, использующий методы доступа доступа к закрытым полям
+    public static void AccountInfoToWrite(BankAccount toWrite)
+    {
+        Console.WriteLine("--- Чтение методов доступа к закрытым полям класса ---");
+        Console.WriteLine("Номер счета: {0}", toWrite.Number());
+        Console.WriteLine("Баланс счета: {0}", toWrite.Balance());
+        Console.WriteLine("Тип счета: {0}", toWrite.Type());
+        Console.WriteLine("--------------------------------------------------");
+    }
+
+    //статический метод для вывода информации, использующий прямое обращение к закрытым полям
+    public static void AccountInfoToWriteFild(BankAccount toWrite)
+    {
+        Console.WriteLine("------ Чтение закрытых полей класса -------");
+        Console.WriteLine("Номер счета: {0}", toWrite.accNo);
+        Console.WriteLine("Баланс счета: {0}", toWrite.accBalance);
+        Console.WriteLine("Тип счета: {0}", toWrite.accType);
+        Console.WriteLine("------------------------------------------");
+    }
+}
